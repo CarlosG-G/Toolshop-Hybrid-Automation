@@ -1,0 +1,19 @@
+--- /tmp/ci-orig.yml	2026-12-14 20:25:23.006814572 +0100
++++ /home/hatch/workspace/toolshop-nightly-fix/.github/workflows/ci.yml	2026-12-14 20:25:23.042004180 +0100
+@@ -83,7 +83,7 @@
+     name: Static and hermetic gate
+     needs: select
+     runs-on: ubuntu-latest
+-    timeout-minutes: 15
++    timeout-minutes: 25
+     env:
+       TOOLSHOP_TARGET: ${{ inputs.target || 'stable' }}
+       TOOLSHOP_BROWSER_MATRIX: ${{ inputs.browser_matrix && '1' || '0' }}
+@@ -108,6 +108,7 @@
+       - if: ${{ !inputs.browser_matrix }}
+         run: npx playwright install chromium
+       - name: Run hermetic gate
++        timeout-minutes: 12
+         env:
+           PLAYWRIGHT_JSON_REPORT: reports/hermetic.json
+         run: |
