@@ -69,7 +69,7 @@
     "esbuild@0.28.2": true
   },
   "overrides": {
-    "minimatch": "^11.0.5"
+    "minimatch": "^11.0.31"
   },
   "license": "MIT",
   "author": "Carles GonzÃ¡lez",
